@@ -1,20 +1,19 @@
+
 tasks = []
 
 def add_task(title):
-    if not title:
-        raise ValueError("Task title cannot be empty")
-
+    # BUG 1: Missing validation for empty task titles
     task = {
         "title": title,
         "completed": False
     }
-
     tasks.append(task)
     return task
 
 
 def complete_task(index):
-    if index < 0 or index >= len(tasks):
+    # BUG 2: Incorrect boundary check
+    if index < 1 or index > len(tasks):
         raise IndexError("Invalid task index")
 
     tasks[index]["completed"] = True
@@ -22,9 +21,7 @@ def complete_task(index):
 
 
 def calculate_completion_rate():
-    if not tasks:
-        return 0
-
+    # BUG 3: Division by zero when no tasks exist
     completed = sum(1 for task in tasks if task["completed"])
     return (completed / len(tasks)) * 100
 
